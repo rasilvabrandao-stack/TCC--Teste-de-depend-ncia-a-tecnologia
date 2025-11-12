@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Dependência - Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Professional Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 123, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 123, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 123, 255, 0.02) 0%, transparent 50%);
+        }
+
+        /* Tech Grid Pattern */
+        .tech-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            background-image: 
+                linear-gradient(rgba(0, 123, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 123, 255, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(60px, 60px);
+            }
+        }
+
+        /* Circuit Pattern */
+        .circuit-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23007bff' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            animation: circuit-float 30s ease-in-out infinite;
+        }
+
+        @keyframes circuit-float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(1deg);
+            }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.08;
+            animation: float-element 25s infinite ease-in-out;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 5s;
+            animation-duration: 25s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 10s;
+            animation-duration: 22s;
+        }
+
+        @keyframes float-element {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(20px) translateX(-10px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(-10px) translateX(-20px) rotate(3deg);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Quiz Card - Professional Glass Effect */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 840px;
+            width: 100%;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 8px 25px rgba(0, 123, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Header - Professional */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            font-weight: 400;
+            margin-top: 20px;
+        }
+
+        /* Progress Bar - Professional */
+        .progress-container {
+            margin-bottom: 40px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        /* Question Section - Professional */
+        .question-container {
+            margin-bottom: 40px;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            line-height: 1.5;
+            color: #1a1a1a;
+            text-align: center;
+        }
+
+        /* Options - Professional Cards */
+        .options {
+            display: grid;
+            gap: 16px;
+        }
+
+        .option {
+            background: #ffffff;
+            border: 2px solid #e9ecef;
+            border-radius: 16px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .option:hover {
+            border-color: #007bff;
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 123, 255, 0.15);
+        }
+
+        .option.selected {
+            border-color: #007bff;
+            background: linear-gradient(135deg, #f8f9ff, #e3f2fd);
+            box-shadow: 0 4px 16px rgba(0, 123, 255, 0.2);
+        }
+
+        .option.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            color: #007bff;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #495057;
+            line-height: 1.5;
+        }
+
+        /* Navigation - Professional */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.25);
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 123, 255, 0.35);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #007bff;
+            border: 2px solid #007bff;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #007bff;
+            color: white;
+            box-shadow: 0 8px 24px rgba(0, 123, 255, 0.35);
+        }
+
+        /* Results - Professional */
+        .results-container {
+            text-align: center;
+            display: none;
+        }
+
+        .result-percentage {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+            line-height: 1;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .result-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #6c757d;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .result-icon {
+            font-size: 4rem;
+            margin-bottom: 24px;
+            animation: icon-float 3s ease-in-out infinite;
+        }
+
+        @keyframes icon-float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Loading - Professional */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #e9ecef;
+            border-top-color: #007bff;
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loading p {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive - Professional */
+        @media (max-width: 768px) {
+            .quiz-card {
+                padding: 32px 24px;
+                margin: 16px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .result-percentage {
+                font-size: 3.5rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Tech Elements SVG */
+        .tech-element {
+            width: 80px;
+            height: 80px;
+        }
+
+        .tech-circle {
+            fill: none;
+            stroke: #007bff;
+            stroke-width: 1.5;
+            opacity: 0.3;
+            animation: tech-pulse 4s ease-in-out infinite;
+        }
+
+        .tech-line {
+            stroke: #007bff;
+            stroke-width: 1;
+            opacity: 0.2;
+        }
+
+        @keyframes tech-pulse {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.6;
+                transform: scale(1.05);
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="tech-grid"></div>
+        <div class="circuit-pattern"></div>
+        <div class="floating-elements">
+            <!-- Tech Circles -->
+            <svg class="floating-element tech-element" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" class="tech-circle"/>
+                <circle cx="50" cy="50" r="25" class="tech-circle"/>
+                <line x1="50" y1="10" x2="50" y2="90" class="tech-line"/>
+                <line x1="10" y1="50" x2="90" y2="50" class="tech-line"/>
+            </svg>
+            
+            <svg class="floating-element tech-element" viewBox="0 0 100 100">
+                <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" class="tech-circle"/>
+                <polygon points="50,25 75,35 75,65 50,75 25,65 25,35" class="tech-circle"/>
+            </svg>
+            
+            <svg class="floating-element tech-element" viewBox="0 0 100 100">
+                <rect x="20" y="20" width="60" height="60" rx="10" class="tech-circle"/>
+                <rect x="35" y="35" width="30" height="30" rx="5" class="tech-circle"/>
+                <circle cx="50" cy="50" r="8" class="tech-circle"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="quiz-card">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="title">Teste de Dependência</h1>
+                <p class="subtitle">Descubra seu nível de dependência tecnológica</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Pergunta 1 de 10</div>
+            </div>
+
+            <!-- Question Section -->
+            <div class="question-container" id="questionContainer">
+                <div class="question-number" id="questionNumber">PERGUNTA 01</div>
+                <h2 class="question" id="questionText"></h2>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Analisando seus dados...</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results-container" id="resultsContainer">
+                <div class="result-icon" id="resultIcon"></div>
+                <div class="result-percentage" id="resultPercentage"></div>
+                <h2 class="result-title" id="resultTitle"></h2>
+                <p class="result-description" id="resultDescription"></p>
+                <button class="btn" onclick="restartQuiz()">REFAZER TESTE</button>
+            </div>
+
+            <!-- Navigation -->
+            <div class="nav-buttons" id="navButtons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>VOLTAR</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>PRÓXIMA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // [O JavaScript permanece o mesmo da versão anterior - copie o script da resposta anterior]
+        // Quiz Data
+        const quizData = [
+            {
+                question: "Qual é a primeira coisa que você faz ao acordar?",
+                options: [
+                    { text: "Verifico meu smartphone imediatamente", value: 4 },
+                    { text: "Tomo café da manhã e depois olho o celular", value: 3 },
+                    { text: "Faço minha rotina matinal sem tecnologia", value: 2 },
+                    { text: "Evito tecnologia pelas primeiras horas do dia", value: 1 }
+                ]
+            },
+            {
+                question: "Quantas horas por dia você passa no celular em média?",
+                options: [
+                    { text: "Mais de 8 horas", value: 4 },
+                    { text: "Entre 5 e 8 horas", value: 3 },
+                    { text: "Entre 2 e 5 horas", value: 2 },
+                    { text: "Menos de 2 horas", value: 1 }
+                ]
+            },
+            {
+                question: "Como você se sente quando fica sem internet?",
+                options: [
+                    { text: "Ansioso e desesperado", value: 4 },
+                    { text: "Incomodado, mas consigo lidar", value: 3 },
+                    { text: "Indiferente, uso o tempo para outras coisas", value: 2 },
+                    { text: "Aliviado, aproveito para desconectar", value: 1 }
+                ]
+            },
+            {
+                question: "Você usa tecnologia durante as refeições?",
+                options: [
+                    { text: "Sempre, não consigo comer sem", value: 4 },
+                    { text: "Frequentemente", value: 3 },
+                    { text: "Às vezes", value: 2 },
+                    { text: "Nunca", value: 1 }
+                ]
+            },
+            {
+                question: "Quantos dispositivos tecnológicos você possui?",
+                options: [
+                    { text: "Mais de 10 (incluindo smart home)", value: 4 },
+                    { text: "Entre 5 e 10 dispositivos", value: 3 },
+                    { text: "Entre 2 e 5 dispositivos", value: 2 },
+                    { text: "Apenas o essencial (1-2)", value: 1 }
+                ]
+            },
+            {
+                question: "Você já perdeu amizades por causa do uso excessivo de tecnologia?",
+                options: [
+                    { text: "Sim, várias vezes", value: 4 },
+                    { text: "Já recebi reclamações", value: 3 },
+                    { text: "Raramente acontece", value: 2 },
+                    { text: "Nunca", value: 1 }
+                ]
+            },
+            {
+                question: "Com que frequência você verifica suas notificações?",
+                options: [
+                    { text: "A cada 5 minutos ou menos", value: 4 },
+                    { text: "A cada 15-30 minutos", value: 3 },
+                    { text: "A cada hora ou mais", value: 2 },
+                    { text: "Verifico quando lembro", value: 1 }
+                ]
+            },
+            {
+                question: "Você já deixou de fazer atividades físicas por estar na tela?",
+                options: [
+                    { text: "Frequentemente", value: 4 },
+                    { text: "Às vezes", value: 3 },
+                    { text: "Raramente", value: 2 },
+                    { text: "Nunca", value: 1 }
+                ]
+            },
+            {
+                question: "Como é seu sono relacionado ao uso de telas?",
+                options: [
+                    { text: "Uso até dormir e acordo durante a noite para verificar", value: 4 },
+                    { text: "Dificuldade para dormir após uso de telas", value: 3 },
+                    { text: "Durmo bem, mas uso telas antes de dormir", value: 2 },
+                    { text: "Evito telas 1h antes de dormir", value: 1 }
+                ]
+            },
+            {
+                question: "Você se considera viciado em tecnologia?",
+                options: [
+                    { text: "Sim, completamente", value: 4 },
+                    { text: "Provavelmente sim", value: 3 },
+                    { text: "Talvez um pouco", value: 2 },
+                    { text: "Não me considero viciado", value: 1 }
+                ]
+            }
+        ];
+
+        // Global Variables
+        let currentQuestion = 0;
+        let answers = [];
+        let selectedOption = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadQuestion();
+            updateProgress();
+        });
+
+        // Load Question
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            document.getElementById('questionNumber').textContent = `PERGUNTA ${String(currentQuestion + 1).padStart(2, '0')}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `<div class="option-text">${option.text}</div>`;
+                optionElement.onclick = () => selectOption(index, option.value);
+                
+                if (answers[currentQuestion] === option.value) {
+                    optionElement.classList.add('selected');
+                    selectedOption = option.value;
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            updateNavButtons();
+        }
+
+        // Select Option
+        function selectOption(index, value) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            selectedOption = value;
+            answers[currentQuestion] = value;
+            updateNavButtons();
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                selectedOption = answers[currentQuestion] || null;
+                loadQuestion();
+                updateProgress();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                selectedOption = answers[currentQuestion] || null;
+                loadQuestion();
+                updateProgress();
+            }
+        }
+
+        // Update Navigation Buttons
+        function updateNavButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            nextBtn.disabled = selectedOption === null;
+            
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.textContent = 'VER RESULTADO';
+            } else {
+                nextBtn.textContent = 'PRÓXIMA';
+            }
+        }
+
+        // Update Progress
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Pergunta ${currentQuestion + 1} de ${quizData.length}`;
+        }
+
+        // Show Results
+        function showResults() {
+            document.getElementById('questionContainer').style.display = 'none';
+            document.getElementById('navButtons').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            
+            setTimeout(() => {
+                const total = answers.reduce((sum, answer) => sum + answer, 0);
+                const percentage = Math.round((total / (quizData.length * 4)) * 100);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('resultsContainer').style.display = 'block';
+                
+                displayResults(percentage);
+            }, 2000);
+        }
+
+        // Display Results
+        function displayResults(percentage) {
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+            
+            document.getElementById('resultPercentage').textContent = percentage + '%';
+            
+            if (percentage >= 80) {
+                resultIcon.innerHTML = '🤖';
+                resultTitle.textContent = 'ALTA DEPENDÊNCIA';
+                resultDescription.textContent = 'Você tem uma dependência tecnológica muito alta. É recomendado que você procure formas de reduzir o uso de tecnologia e busque atividades offline. Considere estabelecer momentos sem dispositivos e praticar digital detox regularmente.';
+            } else if (percentage >= 60) {
+                resultIcon.innerHTML = '📱';
+                resultTitle.textContent = 'DEPENDÊNCIA MODERADA';
+                resultDescription.textContent = 'Você tem uma dependência tecnológica moderada. É importante estar atento ao uso excessivo e tentar equilibrar melhor seu tempo entre o mundo digital e real. Estabeleça limites e momentos para desconectar.';
+            } else if (percentage >= 40) {
+                resultIcon.innerHTML = '⚖️';
+                resultTitle.textContent = 'USO EQUILIBRADO';
+                resultDescription.textContent = 'Você tem um uso equilibrado da tecnologia. Continue mantendo esse equilíbrio e esteja atento para não aumentar excessivamente o uso. A tecnologia é uma ferramenta, não deve dominar sua vida.';
+            } else {
+                resultIcon.innerHTML = '🌱';
+                resultTitle.textContent = 'BAIXA DEPENDÊNCIA';
+                resultDescription.textContent = 'Parabéns! Você tem uma dependência tecnológica muito baixa. Você domina a tecnologia e não deixa que ela o domine. Continue sendo um exemplo de uso consciente da tecnologia.';
+            }
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = [];
+            selectedOption = null;
+            
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('questionContainer').style.display = 'block';
+            document.getElementById('navButtons').style.display = 'flex';
+            
+            loadQuestion();
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
